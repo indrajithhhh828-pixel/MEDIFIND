@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="MediFind - a demo medicine and neighborhood pharmacy finder with sample price comparison.">
+<title>MediFind | Medicine & Pharmacy Finder</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <div class="logo-icon">✚</div>
+        <div>
+            <h1>MediFind</h1>
+            <small>Neighborhood Pharmacy Finder</small>
+        </div>
+    </div>
+    <div class="header-tag">💚 Smarter medicine search</div>
+</header>
+
+<section class="hero">
+    <div class="eyebrow">Your local medicine assistant</div>
+    <h2>Find medicines.<br><span>Compare prices. Save time.</span></h2>
+    <p>
+        Search medicines by brand or ingredient, compare sample generic
+        prices and explore pharmacy stock information.
+    </p>
+
+    <div class="search-wrap">
+        <div class="search-box">
+            <span class="search-symbol">⌕</span>
+            <input id="searchInput" type="search"
+                placeholder="Try Paracare, Paracetamol..."
+                autocomplete="off" aria-label="Search medicines">
+            <button class="search-btn" onclick="searchMedicines()">
+                Search
+            </button>
+        </div>
+        <div id="suggestions" class="suggestions"></div>
+    </div>
+
+    <div class="hero-tip">
+        ✦ Search by brand name, active ingredient or health category
+    </div>
+</section>
+
+<main>
+    <section class="stats">
+        <div class="stat">
+            <div class="stat-icon">💊</div>
+            <h3 id="medicineCount">0</h3>
+            <p>Sample medicines</p>
+        </div>
+        <div class="stat">
+            <div class="stat-icon">🏪</div>
+            <h3 id="pharmacyCount">0</h3>
+            <p>Sample pharmacies</p>
+        </div>
+        <div class="stat">
+            <div class="stat-icon">₹</div>
+            <h3>Compare</h3>
+            <p>Sample price savings</p>
+        </div>
+    </section>
+
+    <section class="section" id="medicines">
+        <div class="section-heading">
+            <div>
+                <h2>Explore Medicines</h2>
+                <p>View medicine details and compare prices.</p>
+            </div>
+            <div class="filters">
+                <select id="categoryFilter" aria-label="Filter category">
+                    <option value="">All categories</option>
+                    <option value="Pain Relief">Pain relief</option>
+                    <option value="Acidity">Acidity</option>
+                    <option value="Allergy">Allergy</option>
+                    <option value="Supplement">Supplement</option>
+                </select>
+                <button class="secondary-btn" onclick="clearAll()">
+                    Reset
+                </button>
+            </div>
+        </div>
+        <div id="medicineResults" class="grid"></div>
+    </section>
+
+    <section class="section" id="generics">
+        <div class="section-heading">
+            <div>
+                <h2>🌿 Affordable Alternatives</h2>
+                <p>Compare demonstration prices for your selected medicine.</p>
+            </div>
+        </div>
+        <div id="genericResults" class="grid">
+            <div class="empty">
+                <strong>Your price comparison will appear here</strong>
+                Choose a medicine and select “Compare prices”.
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="pharmacies">
+        <div class="section-heading">
+            <div>
+                <h2>🏪 Pharmacy Directory</h2>
+                <p>Explore sample pharmacies and their listed stock status.</p>
+            </div>
+            <select id="stockFilter" aria-label="Filter pharmacy stock">
+                <option value="">All stock statuses</option>
+                <option value="Available">In stock</option>
+                <option value="Low Stock">Low stock</option>
+                <option value="Out of Stock">Out of stock</option>
+            </select>
+        </div>
+        <div id="pharmacyResults" class="grid"></div>
+    </section>
+
+    <div class="notice">
+        <strong>⚠ Demonstration only:</strong>
+        Medicine prices, generic alternatives, pharmacy addresses, phone
+        numbers and stock statuses below are sample data. They are not live
+        pharmacy information. Check availability and price directly with a
+        pharmacy. Ask a qualified pharmacist before changing medicines.
+    </div>
+</main>
+
+<footer>
+    <strong>✚ MediFind</strong>
+    <p>Neighborhood Pharmacy Medicine Stock &amp; Price Finder</p>
+    <p>Created using HTML, CSS and JavaScript.</p>
+</footer>
+
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
